@@ -1,0 +1,240 @@
+@font-face{font-family:Aurore;src:url(fuentes/la-belle-aurore-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;src:url(fuentes/im-fell-english-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;src:url(fuentes/Lora-Regular.woff2) format("woff2");font-display:swap}
+
+:root{
+  --noche:#07140f;
+  --marfil:#f7ebd0;
+  --oro:#d9ae5c;
+  --oro-tinta:#b08838;
+  --cereza:#a51c2b;
+  --tinta:#24402f;
+}
+
+*{box-sizing:border-box;margin:0}
+
+/* La barra existe desde el inicio para que nada salte de lugar al abrir. */
+html{
+  overflow:hidden scroll;
+  background:var(--noche);
+  scrollbar-color:#5d5130 var(--noche);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{color:var(--marfil);font-family:Lora,Georgia,serif}
+.cerrado body{height:100vh;height:100svh;overflow:hidden}
+.cerrado main{visibility:hidden}
+.moldes{position:absolute}
+
+/* ---------- Bosque ---------- */
+.fondo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bosque{
+  position:absolute;inset:-2%;
+  background:radial-gradient(circle at 50% 45%,#173628,var(--noche) 75%);
+  background:url(assets/arte/bosque.webp) center/cover no-repeat,radial-gradient(circle at 50% 45%,#173628,var(--noche) 75%);
+  animation:mecer 38s ease-in-out infinite alternate;
+}
+.fondo::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 48%,#f2a94a1c,transparent 48%),linear-gradient(#04100b40,transparent 30% 70%,#04100b73);
+}
+.niebla{
+  position:absolute;left:-30%;width:160%;bottom:-8%;height:48%;
+  background:
+    radial-gradient(ellipse 34% 40% at 24% 66%,#c8dccd24,transparent 72%),
+    radial-gradient(ellipse 40% 34% at 70% 74%,#dfd8b81f,transparent 72%);
+  animation:niebla 34s ease-in-out infinite alternate;
+}
+.niebla-dos{bottom:12%;height:40%;opacity:.6;animation-duration:47s;animation-direction:alternate-reverse}
+
+#luces i{position:absolute;left:var(--x);top:var(--y);width:var(--t);height:var(--t)}
+.destello{
+  background:#fff3cf;
+  clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);
+  opacity:.25;
+  animation:titilar var(--d) var(--r) ease-in-out infinite;
+}
+.luciernaga{
+  border-radius:50%;
+  background:radial-gradient(circle,#fff0b5 0 14%,#ffc45a99 24%,#ffa93624 52%,transparent 70%);
+  opacity:.3;
+  animation:vagar var(--d) var(--r) ease-in-out infinite;
+}
+
+/* ---------- Lienzos de la nevada ---------- */
+.nevada,.bolazo{position:fixed;inset:0;width:100vw;height:100%;pointer-events:none}
+.nevada{z-index:1}
+.bolazo{z-index:40}
+.bolazo[hidden]{display:none}
+
+/* ---------- Portada ---------- */
+#portada{
+  position:fixed;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(6px,2.4vh,24px);
+  padding:8px;
+}
+#portada[hidden]{display:none}
+html:not(.cerrado) #portada{pointer-events:none}
+.para-ti{
+  display:flex;align-items:center;gap:.28em;
+  font:400 clamp(2.700rem,min(17vw,15vh),5.800rem)/1.1 Aurore,cursive;
+  color:#fbeecb;
+  text-shadow:0 2px 3px #0009,0 0 34px #f0b45a66;
+}
+.para-ti svg{width:.32em;height:.32em;color:var(--oro);filter:drop-shadow(0 0 7px #f4bd5f99)}
+#sobre{
+  display:block;flex:none;
+  width:min(82vw,495px,85vh);
+  width:min(82vw,495px,85svh);
+  aspect-ratio:3/2;
+  padding:0;border:0;border-radius:14px;background:none;color:inherit;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#sobre:focus-visible{outline:2px solid #ffdc94;outline-offset:5px}
+.flotar{position:relative;display:block;height:100%;animation:flotar 6s ease-in-out infinite}
+.flotar img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 18px 18px #0009);
+  user-select:none;-webkit-user-select:none;
+}
+/* Mover aquí el centro del brillo si el sello no queda justo al medio. */
+.brillo{
+  position:absolute;left:49%;top:58%;width:46%;aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#ffe9a8a6,#ffc45a4d 34%,transparent 68%);
+  mix-blend-mode:screen;
+  animation:pulso 3.200s ease-in-out infinite;
+}
+.pista{font:400 clamp(1.050rem,2.4vh,1.250rem)/1.3 Fell,Georgia,serif;letter-spacing:.04em;color:#ecdcb4;text-shadow:0 1px 4px #000c}
+html:not(.cerrado) .flotar{animation-play-state:paused}
+.chispa{
+  position:fixed;pointer-events:none;background:#ffe1a0;
+  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
+}
+
+/* ---------- Carta ---------- */
+main{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  min-height:100vh;min-height:100svh;
+  padding-top:clamp(12px,3vh,30px);
+}
+#carta{
+  position:relative;z-index:2;flex:none;
+  width:min(620px,100% - 20px);
+  margin-block:auto;
+  padding:clamp(22px,4vw,30px) clamp(27px,9vw,66px) clamp(26px,4.500vw,34px);
+  text-align:center;color:var(--tinta);
+  background:linear-gradient(#fbf3dfa6,#f5e8c98c),url(assets/arte/papel-crema.webp) center/cover,#f6ebd2;
+  border-radius:3px;
+  box-shadow:0 1px 2px #0006,0 14px 34px #0008,inset 0 0 46px #b98c4430;
+}
+.marco{position:absolute;inset:clamp(8px,2vw,13px);border:4px double var(--oro-tinta);pointer-events:none;color:var(--oro-tinta)}
+.marco svg{position:absolute;width:clamp(26px,7vw,44px);height:clamp(26px,7vw,44px)}
+.marco svg:nth-child(1){left:3px;top:3px}
+.marco svg:nth-child(2){right:3px;top:3px;transform:scaleX(-1)}
+.marco svg:nth-child(3){left:3px;bottom:3px;transform:scaleY(-1)}
+.marco svg:nth-child(4){right:3px;bottom:3px;transform:scale(-1)}
+.ramita{display:block;width:120px;height:clamp(44px,8vw,58px);margin:0 auto 4px;object-fit:contain}
+#carta h1{
+  margin:0 -8px .24em;
+  font:400 clamp(2.250rem,11.500vw,4.200rem)/1.15 Aurore,cursive;
+  color:var(--cereza);
+  -webkit-text-stroke:.4px currentColor;
+}
+#carta h1:focus{outline:0}
+#carta p{position:relative;font-size:clamp(1.060rem,2.7vw,1.200rem);line-height:1.58;text-wrap:pretty}
+#carta p + p{margin-top:.6em}
+#carta .firma{
+  margin-top:.5em;
+  font:400 clamp(1.800rem,7vw,2.400rem)/1.2 Aurore,cursive;
+  color:var(--tinta);
+}
+.firma svg{
+  display:inline-block;width:.68em;height:.64em;margin-left:.08em;vertical-align:-.02em;rotate:7deg;
+  fill:none;stroke:var(--cereza);stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* ---------- Adorno al pie de la carta ---------- */
+#camino{
+  position:relative;left:50%;translate:-50% 0;
+  display:block;width:min(295px,100% + 16px);
+  margin-top:4px;padding:0;border:0;border-radius:8px;background:none;color:inherit;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#camino:focus-visible{outline:2px solid var(--oro-tinta);outline-offset:1px}
+#camino svg{display:block;width:100%;height:auto;aspect-ratio:295/80;overflow:visible}
+.ruta{fill:none;stroke:#c4912f;stroke-width:2.600;stroke-linecap:round;stroke-dasharray:0 6.500}
+.viajera{transform-origin:0 0;transform:translate(34px,75px)}
+.ventana{fill:#e59c35;transition:fill .6s;animation:ventana 3.400s ease-in-out infinite}
+.ventana + .ventana{animation-duration:4.300s;animation-delay:-1.700s}
+.resplandor{opacity:0;transition:opacity .7s}
+.llego .ventana{fill:#ffd65e}
+.llego .resplandor{opacity:1}
+.humo,.corazon{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.humo{animation:humo 5.400s linear infinite}
+.humo:nth-child(2){animation-delay:-1.800s}
+.humo:nth-child(3){animation-delay:-3.600s}
+.llego .corazon{animation:corazon 3.200s ease-out both}
+
+/* ---------- Niños ---------- */
+.aviso-nieve{
+  position:relative;z-index:3;flex:none;
+  margin:20px auto 0;
+  font:400 clamp(1.28rem,5.4vw,1.7rem)/1.3 Aurore,cursive;
+  text-align:center;color:var(--marfil);
+  text-shadow:0 1px 3px #04140c,0 0 12px #0b2a1c;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.cerrado) .aviso-nieve{animation:aviso .5s 1.55s both}
+}
+@keyframes aviso{from{opacity:0}to{opacity:1}}
+/* La parte alta del dibujo es transparente: el margen recoge ese aire. */
+#invierno{position:relative;z-index:1;flex:none;width:100%;margin-top:-30px}
+#invierno canvas{display:block;width:100%;height:clamp(265px,58vw,440px);touch-action:pan-y}
+#invierno canvas:focus-visible{outline:2px solid #ffdc94;outline-offset:-5px}
+@media (min-width:700px){#invierno{margin-top:-42px}}
+
+@media (max-height:430px){
+  #portada{gap:4px}
+  .para-ti{font-size:clamp(2.200rem,14vh,3.300rem)}
+  .pista{font-size:1rem}
+}
+
+@keyframes mecer{from{transform:scale(1.010) translateX(-.6%)}to{transform:scale(1.045) translateX(.6%)}}
+@keyframes niebla{from{transform:translateX(-7%)}to{transform:translateX(8%)}}
+@keyframes titilar{50%{opacity:.9;transform:scale(1.150) rotate(12deg)}}
+@keyframes vagar{
+  25%{opacity:.85;transform:translate(16px,-20px)}
+  50%{opacity:.25;transform:translate(-6px,-38px)}
+  75%{opacity:.8;transform:translate(-18px,-16px)}
+}
+@keyframes flotar{50%{transform:translateY(-7px) rotate(.4deg)}}
+@keyframes pulso{0%,100%{opacity:.25;transform:scale(.88)}50%{opacity:.75;transform:scale(1.060)}}
+
+@keyframes ventana{0%,100%{fill-opacity:1}45%{fill-opacity:.72}60%{fill-opacity:.92}75%{fill-opacity:.78}}
+@keyframes humo{
+  0%{opacity:0;transform:scale(.5)}
+  25%{opacity:.38}
+  100%{opacity:0;transform:translate(6px,-13px) scale(1.500)}
+}
+@keyframes corazon{
+  0%{opacity:0;transform:translateY(4px) scale(.2)}
+  30%,65%{opacity:.85}
+  100%{opacity:0;transform:translateY(-5px) scale(1.100)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ventana,.humo,.llego .corazon{animation:none}
+  .ventana,.resplandor{transition:none}
+  .humo:nth-child(2){opacity:.3;transform:translate(2px,-5px)}
+  .llego .humo{opacity:0}
+  .llego .corazon{opacity:.8}
+  .bosque,.niebla,#luces i,.flotar,.brillo{animation:none}
+  .brillo{opacity:.45}
+  #luces i{opacity:.55}
+}

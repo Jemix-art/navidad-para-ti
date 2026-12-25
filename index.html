@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es" class="cerrado">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07140f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>¡Feliz Navidad!</title>
+  <meta property="og:title" content="¡Feliz Navidad!">
+  <meta property="og:description" content="Tienes una carta.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jemix-art.github.io/navidad-para-ti/">
+  <meta property="og:image" content="https://jemix-art.github.io/navidad-para-ti/portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Un sobre rojo con sello dorado en un bosque nevado">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="assets/arte/estrella.webp">
+  <link rel="preload" as="image" href="assets/arte/correo.webp">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <svg width="0" height="0" class="moldes" aria-hidden="true" focusable="false">
+    <symbol id="lucero" viewBox="0 0 40 40">
+      <path d="M20 1c1.2 11.6 4.900 16.600 18 19-13.100 2.400-16.800 7.400-18 19-1.200-11.600-4.900-16.600-18-19C15.100 17.600 18.800 12.600 20 1Z" fill="currentColor"/>
+      <path d="m9 9 5 5M31 9l-5 5M9 31l5-5M31 31l-5-5" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="voluta" viewBox="0 0 60 60">
+      <g fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round">
+        <path d="M4 56C4 26 26 4 56 4"/>
+        <path d="M4 40C5 27 13 21 19 25c5 4 1 11-4 9-4-2-2-7 1-6"/>
+        <path d="M40 4C27 5 21 13 25 19c4 5 11 1 9-4-2-4-7-2-6 1"/>
+        <path d="M5 5c5 1 9 4 11 10C10 14 6 10 5 5Z" fill="currentColor"/>
+      </g>
+      <circle cx="31" cy="31" r="1.900" fill="currentColor"/>
+      <circle cx="37" cy="37" r="1.200" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="fondo" aria-hidden="true">
+    <div class="bosque"></div>
+    <div class="niebla"></div>
+    <div class="niebla niebla-dos"></div>
+    <div id="luces"></div>
+  </div>
+
+  <div id="portada">
+    <p class="para-ti">
+      <svg aria-hidden="true"><use href="#lucero"/></svg>
+      <span>Para ti</span>
+      <svg aria-hidden="true"><use href="#lucero"/></svg>
+    </p>
+    <button id="sobre" type="button" aria-label="Abrir la carta">
+      <span class="flotar">
+        <img src="assets/arte/correo.webp" alt="" width="1500" height="1000" draggable="false">
+        <span class="brillo"></span>
+      </span>
+    </button>
+    <p class="pista">Toca el sello</p>
+  </div>
+
+  <main>
+    <article id="carta">
+      <div class="marco" aria-hidden="true">
+        <svg><use href="#voluta"/></svg>
+        <svg><use href="#voluta"/></svg>
+        <svg><use href="#voluta"/></svg>
+        <svg><use href="#voluta"/></svg>
+      </div>
+      <img class="ramita" src="assets/arte/muerdago.webp" alt="" draggable="false">
+      <h1 tabindex="-1">¡Feliz Navidad!</h1>
+      <p>Hoy me acordé de ti y quise enviarte algo que pudieras abrir, como las cartas de antes.</p>
+      <p>Ojalá esta Navidad te regale un momento tan bonito que, dentro de muchos años, vuelvas a sonreír al recordarlo.</p>
+      <p>Para el año que viene te deseo salud, tiempo para disfrutar con quienes quieres y la alegría de ver cumplido algo que hoy te hace ilusión.</p>
+      <p class="firma">Un abrazo grande
+        <svg viewBox="0 0 34 32" aria-hidden="true"><path d="M17.500 28.500C10 22.500 3 17 3.200 10.200 3.400 3.800 11.800 1.600 16.300 9.600 19.200 2 29.600 1.800 30.600 9c.9 6.900-6.500 13.200-14.200 20.400"/></svg>
+      </p>
+      <button id="camino" type="button" aria-label="Una piña de camino a casa">
+        <svg viewBox="0 0 295 80" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="calor">
+              <stop offset="0" stop-color="#ffc64d" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#ffb52e" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M192 78Q205 73 222 75H264Q283 73 295 78Q244 82 192 78Z" fill="#fffdf6" stroke="#cbd5cf" stroke-width=".6"/>
+          <g stroke-linejoin="round">
+            <path d="M280.500 69h3.500v8h-3.500z" fill="#75492c"/>
+            <path d="M282 48 294 71Q282 75 270 71Z" fill="#285a3d"/>
+            <path d="M282 40 292 59Q282 63 272 59Z" fill="#326b49"/>
+            <path d="M282 32 289.500 47Q282 50 274.500 47Z" fill="#3d7c55"/>
+            <path d="M282 31 286 39Q283.500 38 282 40.500 280.500 38 278 39ZM274 57.500Q278 59 280 57M285 58.500Q289 59 291 57M272 69.500Q277 71 280 69M286 70.500Q290 71 293 69" fill="#fffdf6" stroke="#fffdf6" stroke-width="1.200" stroke-linecap="round"/>
+          </g>
+          <g fill="#a39a88">
+            <circle class="humo" cx="256" cy="15" r="2.600"/>
+            <circle class="humo" cx="256" cy="15" r="3.200"/>
+            <circle class="humo" cx="256" cy="15" r="2.400"/>
+          </g>
+          <path class="corazon" d="M256 17C251 13 248.500 10.500 248.500 7.500 248.500 3.500 254 2.800 256 6.500 258 2.800 263.500 3.500 263.500 7.500 263.500 10.500 261 13 256 17Z" fill="#bf8582"/>
+          <path d="M252 20h8v22h-8z" fill="#a4573f" stroke="#6f3527" stroke-width=".7"/>
+          <path d="M250.500 20.500Q250.500 17 256 17T261.500 20.500Z" fill="#fffdf6" stroke="#cbd5cf" stroke-width=".6"/>
+          <path d="M214 76V43H264V76Z" fill="#ecca93" stroke="#8a5a35" stroke-width=".9"/>
+          <path d="M205 47Q225 38 239 17 253 38 273 47 239 53 205 47Z" fill="#b3222f" stroke="#74131d" stroke-width=".8"/>
+          <path d="M230 41q3 3 6 0 3 3 6 0 3 3 6 0M221 46q3 3 6 0 3 3 6 0 3 3 6 0 3 3 6 0 3 3 6 0 3 3 6 0" fill="none" stroke="#74131d" stroke-width=".7" stroke-linecap="round"/>
+          <path d="M203.500 47Q223 37 237 16 239 13.500 241 16 255 37 274.500 47 271 50 268 46.500 264 47 261 42.500 256 43 253 37.500 249 38 247 32 243 34 239 29 235 34 231 32 229 38 225 37.500 222 43 217 42.500 214 47 210 46.500 207 50 203.500 47Z" fill="#fffdf6" stroke="#cbd5cf" stroke-width=".6"/>
+          <g class="resplandor" fill="url(#calor)">
+            <circle cx="222.500" cy="62" r="14"/>
+            <circle cx="255.500" cy="62" r="14"/>
+          </g>
+          <g stroke="#75492c" stroke-width="1.100">
+            <path class="ventana" d="M217 68V59.500Q217 56 222.500 56T228 59.500V68Z"/>
+            <path class="ventana" d="M250 68V59.500Q250 56 255.500 56T261 59.500V68Z"/>
+            <path d="M222.500 56V68M217 62H228M255.500 56V68M250 62H261" fill="none" stroke-width=".8"/>
+          </g>
+          <path d="M216 69H229M249 69H262" stroke="#fffdf6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M231 76.500V59.500Q231 52 239 52T247 59.500V76.500Z" fill="#1f5638" stroke="#75492c" stroke-width="1.200"/>
+          <path transform="translate(238.700 62)" fill-rule="evenodd" d="M-4-5H0C4-5 5-2.500 5 0S4 5 0 5H-4ZM-2-3.300V3.300H0C2.300 3.300 3 1.700 3 0S2.300-3.300 0-3.300Z" fill="#ffd778"/>
+          <circle cx="244.300" cy="70" r=".9" fill="#ffd778"/>
+          <path class="ruta" d="M34 75C52 78 64 62 88 62S118 77 140 74 160 54 178 55 196 72 212 76 230 78 238 78"/>
+          <g class="viajera"><image href="assets/arte/pina.webp" x="-33" y="-63" width="60" height="64"/></g>
+        </svg>
+      </button>
+    </article>
+    <p class="aviso-nieve">No les tumbes el muñeco :3</p>
+    <section id="invierno"></section>
+  </main>
+
+  <script src="js/infancia.js"></script>
+  <script src="js/muneco.js"></script>
+  <script src="js/rincon.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
